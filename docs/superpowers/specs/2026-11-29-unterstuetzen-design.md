@@ -132,6 +132,24 @@ Verteilung des heutigen Textes (Entscheidung des Entwurfs):
   regelmäßigen Spende …“) → fester Satz im Code über den Bankdaten.
 - `examples` startet leer und ist dann unsichtbar, bis Agnes Beträge liefert.
 
+### Live-Gang in einem Schritt
+
+Entschieden (Ferdinand): **ein PR, ein Deploy.** Damit die Seite ab dem ersten
+Moment Text hat, wird das Dokument `support` vor dem Merge angelegt:
+
+- Der Inhalt liegt als JSON im Repo (`scripts/support-seed.json`, fixe `_id`
+  `support`), erzeugt aus dem heutigen /alumni-Text nach der Verteilung oben.
+- Angelegt wird es mit der Sanity-CLI, die schon im Projekt ist:
+  `npx sanity documents create scripts/support-seed.json --replace`. Die CLI
+  nutzt Ferdinands Sanity-Login; es braucht keinen Token im Repo. Ferdinand
+  führt den Befehl aus oder gibt ihn ausdrücklich frei.
+- Sanity speichert Dokumente auch, wenn das Schema im Studio noch nicht deployt
+  ist. Nach dem Deploy ist es im Studio unter „Unterstützen“ bearbeitbar.
+- Reihenfolge: Seed anlegen → prüfen, dass die Seite lokal gegen Produktion den
+  Text zeigt → Agnes sieht Screenshots → Merge → Deploy.
+- Die Seite rendert trotzdem ohne Dokument (nur Bankdaten, Erfahrungsberichte,
+  Dank), damit ein vergessener Seed keinen Fehler wirft.
+
 ## /alumni danach
 
 - Der ganze Abschnitt „Ehrensache Walz“ samt Bankdaten zieht um.
@@ -170,7 +188,7 @@ Verteilung des heutigen Textes (Entscheidung des Entwurfs):
   `CIDetectorTypeQRCode`) dekodiert, und die Nutzlast wird mit den Bankdaten
   verglichen. Ergebnis im PR.
 - Nur Tests ohne Mailversand lokal (ohne „Aufnahme Form“).
-- Agnes sieht die Seite vor dem Live-Gang, wie beim Curriculum.
+- Agnes sieht die Seite vor dem Live-Gang als Screenshots (siehe Live-Gang).
 
 ## Offen für den Bau
 
