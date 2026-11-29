@@ -6,6 +6,7 @@ import homeShoutout from './home-shoutout.ts'
 import person from './person.ts'
 import post from './post.ts'
 import schoolYear from './school-year.ts'
+import { support } from './support.ts'
 import testimonial from './testimonial.ts'
 import year from './year.tsx'
 
@@ -21,4 +22,5 @@ export const schemaTypes = [
   post,
   curriculum,
   project,
+  support,
 ]

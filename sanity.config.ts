@@ -1,4 +1,4 @@
-import { BookBookmark } from '@phosphor-icons/react'
+import { BookBookmark, HandHeart } from '@phosphor-icons/react'
 import { orderableDocumentListDeskItem } from '@sanity/orderable-document-list'
 import { visionTool } from '@sanity/vision'
 import { defineConfig } from 'sanity'
@@ -7,7 +7,7 @@ import { projectDetails } from './app/sanity/project-details.ts'
 import { schemaTypes } from './app/sanity/schema/index.ts'
 
 const singletonActions = new Set(['publish', 'discardChanges', 'restore'])
-const singletonTypes = new Set(['curriculum'])
+const singletonTypes = new Set(['curriculum', 'support'])
 
 export default defineConfig({
   ...projectDetails(),
@@ -45,6 +45,12 @@ export default defineConfig({
                 S.document().schemaType('curriculum').documentId('curriculum'),
               ),
             S.documentTypeListItem('project').title('Projekte'),
+            S.divider(),
+            S.listItem()
+              .title('Unterstützen')
+              .icon(HandHeart)
+              .id('support')
+              .child(S.document().schemaType('support').documentId('support')),
           ]),
     }),
     visionTool(),

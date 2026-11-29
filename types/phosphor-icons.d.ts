@@ -37,6 +37,7 @@ declare module '@phosphor-icons/react' {
   export const DownloadSimple: Icon
   export const Envelope: Icon
   export const GraduationCap: Icon
+  export const HandHeart: Icon
   export const Handshake: Icon
   export const House: Icon
   export const Info: Icon

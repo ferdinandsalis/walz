@@ -15,6 +15,27 @@
 export declare const internalGroqTypeReferenceTo: unique symbol
 
 // Source: app/sanity/schema.json
+export type Support = {
+  _id: string
+  _type: 'support'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  intro?: string
+  examples?: Array<{
+    amount?: number
+    text?: string
+    _type: 'example'
+    _key: string
+  }>
+  scholarships?: {
+    count?: number
+    schoolYear?: string
+    note?: string
+  }
+  story?: string
+}
+
 export type SanityImageAssetReference = {
   _ref: string
   _type: 'reference'
@@ -552,6 +573,7 @@ export type Geopoint = {
 }
 
 export type AllSanitySchemaTypes =
+  | Support
   | SanityImageAssetReference
   | Project
   | SanityImageCrop
@@ -1106,7 +1128,7 @@ export type AlumniQueryResult = {
 
 // Source: app/routes/aufnahme+/_index.query.ts
 // Variable: aufnahmeQuery
-// Query: {    "currentSchoolYear": *[_type == "schoolYear" && end >= $today] | order(start asc) {        _id,        _type,        start,        end,        costs->{            definedAt,            list        }    }[0]}
+// Query: {    "currentSchoolYear": *[_type == "schoolYear" && end >= $today] | order(start asc) {        _id,        _type,        start,        end,        costs->{            definedAt,            list        }    }[0],    "testimonial": *[_type == "testimonial"] | order(orderRank)[0] {        name,        quote,        year -> {            letter,            graduatedAt        }    }}
 export type AufnahmeQueryResult = {
   currentSchoolYear: {
     _id: string
@@ -1126,16 +1148,49 @@ export type AufnahmeQueryResult = {
       }> | null
     } | null
   } | null
+  testimonial: {
+    name: string | null
+    quote: string | null
+    year: {
+      letter:
+        | 'alpha'
+        | 'beta'
+        | 'chi'
+        | 'delta'
+        | 'epsilon'
+        | 'eta'
+        | 'gamma'
+        | 'iota'
+        | 'kappa'
+        | 'lambda'
+        | 'my'
+        | 'ny'
+        | 'omega'
+        | 'omikron'
+        | 'phi'
+        | 'pi'
+        | 'psi'
+        | 'rho'
+        | 'sigma'
+        | 'tau'
+        | 'theta'
+        | 'xi'
+        | 'ypsilon'
+        | 'zeta'
+        | null
+      graduatedAt: string | null
+    } | null
+  } | null
 }
 
 // Source: app/routes/curriculum/query.ts
 // Variable: curriculumQuery
-// Query: *[_type == "curriculum"][0]{  name,  description,  years[] {    _id,    _type,    _ref,    yearNumber,    description,    title,    externalExams,    projects[]-> {      _id,      _type,      _ref,      name,      description,      photos    }  }}
+// Query: *[_type == "curriculum"][0]{  name,  description,  years[] {    _key,    _type,    _ref,    yearNumber,    description,    title,    externalExams,    projects[]-> {      _id,      _type,      _ref,      name,      description,      photos    }  }}
 export type CurriculumQueryResult = {
   name: string | null
   description: string | null
   years: Array<{
-    _id: null
+    _key: string
     _type: null
     _ref: null
     yearNumber: number | null
@@ -1550,8 +1605,8 @@ declare global {
     '\n*[_type == "post" && slug.current == $slug][0] {\n    _id,\n    _type,\n    title,\n    cover,\n    body,\n    slug,\n    publishedAt\n  }\n': BeitraegeSlugQueryResult
     '{\n  "posts": *[_type == "post"] | order(publishedAt desc) {\n    _id,\n    _type,\n    title,\n    cover,\n    previewText,\n    slug,\n    publishedAt\n  },\n}': BeitraegeIndexQueryResult
     '{\n  "alumniYears": *[_type == "year" && defined(graduatedAt)] | order(graduatedAt desc) {\n    _id,\n    _type,\n    startedAt,\n    graduatedAt,\n    "plan": plan.asset->url,\n    letter,\n    mentor->{\n      familyName,\n      givenNames,\n      "name": givenNames + " " + familyName,\n      slug\n    },\n    photos[] {\n      _key,\n      takenAt,\n      motto,\n      caption,\n      attribution,\n      alt,\n      asset\n    } | order(takenAt desc),\n    featuredPhoto\n  }\n}': AlumniQueryResult
-    '{\n    "currentSchoolYear": *[_type == "schoolYear" && end >= $today] | order(start asc) {\n        _id,\n        _type,\n        start,\n        end,\n        costs->{\n            definedAt,\n            list\n        }\n    }[0]\n}': AufnahmeQueryResult
-    '*[_type == "curriculum"][0]{\n  name,\n  description,\n  years[] {\n    _id,\n    _type,\n    _ref,\n    yearNumber,\n    description,\n    title,\n    externalExams,\n    projects[]-> {\n      _id,\n      _type,\n      _ref,\n      name,\n      description,\n      photos\n    }\n  }\n}': CurriculumQueryResult
+    '{\n    "currentSchoolYear": *[_type == "schoolYear" && end >= $today] | order(start asc) {\n        _id,\n        _type,\n        start,\n        end,\n        costs->{\n            definedAt,\n            list\n        }\n    }[0],\n    "testimonial": *[_type == "testimonial"] | order(orderRank)[0] {\n        name,\n        quote,\n        year -> {\n            letter,\n            graduatedAt\n        }\n    }\n}': AufnahmeQueryResult
+    '*[_type == "curriculum"][0]{\n  name,\n  description,\n  years[] {\n    _key,\n    _type,\n    _ref,\n    yearNumber,\n    description,\n    title,\n    externalExams,\n    projects[]-> {\n      _id,\n      _type,\n      _ref,\n      name,\n      description,\n      photos\n    }\n  }\n}': CurriculumQueryResult
     '{\n  "upcomingEvents": *[_type == "event" && dateTime(start.date  + \'T00:00:00Z\') >= dateTime(now()) - 60*60*24 && type == "orientation"] | order(start.date asc)[0...2] {\n    _id,\n    _type,\n    type,\n    title,\n    start,\n    end,\n    location,\n    description,\n    cover\n  }\n}': KennenlernenQueryResult
     '\n  *[_type == "year" && letter == $letter && startedAt match $startedAt + "*"][0] {\n    _id,\n    _type,\n    startedAt,\n    graduatedAt,\n    "plan": plan.asset->url,\n    letter,\n    mentor->{\n      familyName,\n      givenNames,\n      "name": givenNames + " " + familyName,\n    },\n    photos[] {\n      _key,\n      takenAt,\n      motto,\n      caption,\n      attribution,\n      alt,\n      asset\n    } | order(takenAt desc),\n    featuredPhoto\n  }\n': YearQueryResult
     '{\n  "currentYears": *[_type == "year" && !defined(graduatedAt)] | order(startedAt desc) {\n    _id,\n    _type,\n    startedAt,\n    graduatedAt,\n    "plan": plan.asset->url,\n    letter,\n    mentor->{\n      familyName,\n      givenNames,\n      "name": givenNames + " " + familyName,\n      slug\n    },\n    photos[] {\n      _key,\n      takenAt,\n      motto,\n      caption,\n      attribution,\n      alt,\n      asset\n    } | order(takenAt desc),\n    featuredPhoto\n  }\n}': JahrgaengeQueryResult
