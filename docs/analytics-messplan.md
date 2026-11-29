@@ -245,8 +245,8 @@ those calls until the script loads. It works with either script version.
 | `/curriculum`              | depth of interest in the pedagogy |
 | `/haeufige-fragen`         | unanswered questions              |
 | `/magazin`                 | interest in student work          |
-| `/alumni`                  | alumni + "Ehrensache Walz"        |
-| `/unterstuetzende`         | supporters / donations            |
+| `/alumni`                  | alumni                            |
+| `/unterstuetzen`           | donations ("Ehrensache Walz")     |
 | `/jahrgaenge*`             | wildcard: class pages as a group  |
 | `/aktuelles/beitraege/*`   | wildcard: blog posts as a group   |
 | `/termine/*`               | wildcard: individual events       |

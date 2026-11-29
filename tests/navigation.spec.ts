@@ -72,7 +72,7 @@ test('the logo is the keyboard-reachable link home', async ({ page }) => {
   await expect(page).toHaveURL(/\/$/)
 })
 
-test('the navigation lists the five sections without a home entry', async ({
+test('the navigation lists the six sections without a home entry', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -87,5 +87,36 @@ test('the navigation lists the five sections without a home entry', async ({
     'Curriculum',
     'Aufnahme',
     'Alumni',
+    'Unterstützen',
   ])
 })
+
+for (const width of [1024, 1440]) {
+  test(`the six sections each fit on one line at ${width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await open(page, '/kontakt')
+
+    const links = page
+      .getByRole('navigation', { name: 'Global' })
+      .getByRole('link')
+    await expect(links).toHaveCount(6)
+    for (const link of await links.all()) {
+      // Links are taller than a line (touch targets), so count text lines
+      const lines = await link.evaluate(element => {
+        const range = document.createRange()
+        range.selectNodeContents(element)
+        const tops = Array.from(range.getClientRects(), rect =>
+          Math.round(rect.top),
+        )
+        return new Set(tops).size
+      })
+      expect(lines, (await link.textContent()) ?? '').toBeLessThanOrEqual(1)
+    }
+    const pageWidth = await page.evaluate(
+      () => document.documentElement.scrollWidth,
+    )
+    expect(pageWidth).toBeLessThanOrEqual(width)
+  })
+}

@@ -58,7 +58,11 @@ test('the button fits a narrow phone with the longest section name', async ({
 }) => {
   await page.setViewportSize({ width: 320, height: 640 })
   await open(page, '/alumni')
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  // Into the middle of the classes, the section with the longest name
+  await page.locator('#jahrgaenge').evaluate(section => {
+    const { top, height } = section.getBoundingClientRect()
+    window.scrollTo(0, window.scrollY + top + height / 2)
+  })
   await expect(pill(page)).toContainText('Ehemalige Jahrgänge')
 
   // The button is fixed, so it never widens the page; it has to stay on screen

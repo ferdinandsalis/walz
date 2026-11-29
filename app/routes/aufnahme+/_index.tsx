@@ -177,7 +177,7 @@ export default function Aufnahme() {
             <p>
               Durch private Sponsoren und der Initiative{' '}
               <Link
-                to="/alumni#ehrensache"
+                to="/unterstuetzen"
                 className="underline underline-offset-2"
               >
                 „Ehrensache Walz"

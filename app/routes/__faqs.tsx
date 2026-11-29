@@ -220,10 +220,7 @@ export const faqs: Faq[] = [
       <>
         <p>
           Ja. Dank privater Spenden und der Initiative{' '}
-          <Link
-            to="/alumni#ehrensache"
-            className="underline underline-offset-2"
-          >
+          <Link to="/unterstuetzen" className="underline underline-offset-2">
             „Ehrensache Walz“
           </Link>{' '}
           gibt es ein Kontingent an Teilstipendien, das auf mehrere Jugendliche

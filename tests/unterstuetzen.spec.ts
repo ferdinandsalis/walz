@@ -31,3 +31,22 @@ test('puts the IBAN first on a phone', async ({ page }) => {
   await expect(page.getByRole('img', { name: /GiroCode/ })).toBeHidden()
   expect(await boxesPastTheRightEdge(page)).toEqual([])
 })
+
+test('the old supporters address moves here for good', async ({ page }) => {
+  const response = await page.request.get('/unterstuetzende', {
+    maxRedirects: 0,
+  })
+  expect(response.status()).toBe(301)
+  expect(response.headers()['location']).toMatch(/\/unterstuetzen$/)
+})
+
+test('an old link to the appeal on Alumni lands on its way here', async ({
+  page,
+}) => {
+  await page.goto('/alumni#ehrensache')
+  const appeal = page.locator('#ehrensache')
+  await expect(appeal).toBeInViewport()
+  await expect(
+    appeal.getByRole('link', { name: /Spendenseite/ }),
+  ).toHaveAttribute('href', '/unterstuetzen')
+})
