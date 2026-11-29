@@ -1596,6 +1596,81 @@ export type UeberUnsQueryResult = {
   }>
 }
 
+// Source: app/routes/unterstuetzen/query.ts
+// Variable: supportQuery
+// Query: {  "support": *[_id == "support"][0]{    intro,    examples,    scholarships,    story  },  "testimonials": *[_type == "testimonial"] | order(orderRank) {    _id,    _type,    name,    achievement,    quote,    photo,    year -> {      graduatedAt,      startedAt,      letter    }  }}
+export type SupportQueryResult = {
+  support:
+    | {
+        intro: null
+        examples: null
+        scholarships: null
+        story: null
+      }
+    | {
+        intro: string | null
+        examples: Array<{
+          amount?: number
+          text?: string
+          _type: 'example'
+          _key: string
+        }> | null
+        scholarships: {
+          count?: number
+          schoolYear?: string
+          note?: string
+        } | null
+        story: string | null
+      }
+    | null
+  testimonials: Array<{
+    _id: string
+    _type: 'testimonial'
+    name: string | null
+    achievement: string | null
+    quote: string | null
+    photo: {
+      asset?: SanityImageAssetReference
+      media?: unknown
+      hotspot?: SanityImageHotspot
+      crop?: SanityImageCrop
+      attribution?: string
+      alt?: string
+      _type: 'image'
+    } | null
+    year: {
+      graduatedAt: string | null
+      startedAt: string | null
+      letter:
+        | 'alpha'
+        | 'beta'
+        | 'chi'
+        | 'delta'
+        | 'epsilon'
+        | 'eta'
+        | 'gamma'
+        | 'iota'
+        | 'kappa'
+        | 'lambda'
+        | 'my'
+        | 'ny'
+        | 'omega'
+        | 'omikron'
+        | 'phi'
+        | 'pi'
+        | 'psi'
+        | 'rho'
+        | 'sigma'
+        | 'tau'
+        | 'theta'
+        | 'xi'
+        | 'ypsilon'
+        | 'zeta'
+        | null
+    } | null
+  }>
+}
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -1612,6 +1687,7 @@ declare global {
     '{\n  "currentYears": *[_type == "year" && !defined(graduatedAt)] | order(startedAt desc) {\n    _id,\n    _type,\n    startedAt,\n    graduatedAt,\n    "plan": plan.asset->url,\n    letter,\n    mentor->{\n      familyName,\n      givenNames,\n      "name": givenNames + " " + familyName,\n      slug\n    },\n    photos[] {\n      _key,\n      takenAt,\n      motto,\n      caption,\n      attribution,\n      alt,\n      asset\n    } | order(takenAt desc),\n    featuredPhoto\n  }\n}': JahrgaengeQueryResult
     '*[_type == "event" && slug.current == $slug][0]{\n  _id,\n  _type,\n  title,\n  "slug": slug.current,\n  location,\n  description,\n  start,\n  end,\n  type,\n  attachments[] {\n    _type,\n    asset->{\n      url\n    }\n  }\n}': EventBySlugQueryResult
     '{\n  "leadership": *[_type == "person" && "leadership" in roles && (!inactive || inactive == null)] | order(priority desc, familyName asc) {\n    \n  _id,\n  _type,\n  priority,\n  inactive,\n  slug,\n  portrait,\n  givenNames,\n  familyName,\n  "name": givenNames + " " + familyName,\n  description,\n  email,\n  phone,\n  website,\n  publishedAt\n\n  },\n  "mentor": *[_type == "person" && "mentor" in roles && (!inactive || inactive == null)] | order(priority desc, familyName asc) {\n    \n  _id,\n  _type,\n  priority,\n  inactive,\n  slug,\n  portrait,\n  givenNames,\n  familyName,\n  "name": givenNames + " " + familyName,\n  description,\n  email,\n  phone,\n  website,\n  publishedAt\n\n  },\n  "project_lead": *[_type == "person" && "project_lead" in roles && (!inactive || inactive == null)] | order(priority desc, familyName asc) {\n    \n  _id,\n  _type,\n  priority,\n  inactive,\n  slug,\n  portrait,\n  givenNames,\n  familyName,\n  "name": givenNames + " " + familyName,\n  description,\n  email,\n  phone,\n  website,\n  publishedAt\n\n  },\n  "administrator": *[_type == "person" && "administrator" in roles && (!inactive || inactive == null)] | order(priority desc, familyName asc) {\n    \n  _id,\n  _type,\n  priority,\n  inactive,\n  slug,\n  portrait,\n  givenNames,\n  familyName,\n  "name": givenNames + " " + familyName,\n  description,\n  email,\n  phone,\n  website,\n  publishedAt\n\n  },\n  "therapist": *[_type == "person" && "therapist" in roles && (!inactive || inactive == null)] | order(priority desc, familyName asc) {\n    \n  _id,\n  _type,\n  priority,\n  inactive,\n  slug,\n  portrait,\n  givenNames,\n  familyName,\n  "name": givenNames + " " + familyName,\n  description,\n  email,\n  phone,\n  website,\n  publishedAt\n\n  }\n}': UeberUnsQueryResult
+    '{\n  "support": *[_id == "support"][0]{\n    intro,\n    examples,\n    scholarships,\n    story\n  },\n  "testimonials": *[_type == "testimonial"] | order(orderRank) {\n    _id,\n    _type,\n    name,\n    achievement,\n    quote,\n    photo,\n    year -> {\n      graduatedAt,\n      startedAt,\n      letter\n    }\n  }\n}': SupportQueryResult
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
