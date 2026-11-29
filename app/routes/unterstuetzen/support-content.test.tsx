@@ -74,6 +74,41 @@ describe('donation page with its Sanity document', () => {
     expect(screen.getByText('ein Monat Walz')).toBeTruthy()
   })
 
+  it('adds the note to the scholarships of the year', () => {
+    renderContent({ support, testimonials: [] })
+    expect(
+      screen.getByText(
+        'Im Schuljahr 24/25 konnten durch diese Unterstützung 4 Teilstipendien vergeben werden. Der Bedarf ist höher.',
+      ),
+    ).toBeTruthy()
+  })
+
+  it('shows the first three testimonials', () => {
+    const testimonials = ['Anna', 'Ben', 'Cleo', 'Dora'].map(name => ({
+      _id: name,
+      _type: 'testimonial' as const,
+      name,
+      achievement: null,
+      quote: `Zitat von ${name}`,
+      photo: {
+        _type: 'image' as const,
+        asset: {
+          _type: 'reference' as const,
+          _ref: 'image-abc123-200x200-jpg',
+        },
+      },
+      year: null,
+    }))
+    renderContent({ support, testimonials })
+    expect(
+      screen.getAllByRole('blockquote').map(quote => quote.textContent),
+    ).toEqual([
+      expect.stringContaining('Anna'),
+      expect.stringContaining('Ben'),
+      expect.stringContaining('Cleo'),
+    ])
+  })
+
   it('lists the story among the sections', () => {
     expect(
       supportSections({ support, testimonials: [] }).map(s => s.id),
