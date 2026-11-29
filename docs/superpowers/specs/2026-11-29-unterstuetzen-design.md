@@ -122,6 +122,16 @@ fehlt der Teil, ohne Lücke).
 Der erste Inhalt ist der heutige Text von /alumni. Das Dokument im
 Produktions-Dataset legt Ferdinand an oder gibt dafür ausdrücklich frei.
 
+Verteilung des heutigen Textes (Entscheidung des Entwurfs):
+
+- Einleitung und „Ziel“ → `intro` (zusammengeführt, ohne neuen Text).
+- „Der Gedanke“ → `story`.
+- „Erfolg“ → `scholarships` (4, „24/25“, „Der Bedarf ist jedoch viel höher.“),
+  bis Agnes die aktuelle Zahl einträgt.
+- Der fette Aufruf („Unterstütze „Ehrensache Walz“ mit einer einmaligen oder
+  regelmäßigen Spende …“) → fester Satz im Code über den Bankdaten.
+- `examples` startet leer und ist dann unsichtbar, bis Agnes Beträge liefert.
+
 ## /alumni danach
 
 - Der ganze Abschnitt „Ehrensache Walz“ samt Bankdaten zieht um.
@@ -131,6 +141,12 @@ Produktions-Dataset legt Ferdinand an oder gibt dafür ausdrücklich frei.
 - Am Ende ein Aufruf („Ehrensache Walz: Hilf, dass die Walz für alle offen
   bleibt“ o. Ä.) mit Link zu /unterstuetzen. Der genaue Text kommt von Agnes;
   bis dahin ein Vorschlag im PR.
+- Entscheidung des Entwurfs: /alumni behält das Inhaltsverzeichnis mit zwei
+  Abschnitten, „Ehemalige Jahrgänge“ (`id="jahrgaenge"`) und „Ehrensache Walz“
+  (der Aufruf am Ende, `id="ehrensache"`). So landen alte Links auf
+  `/alumni#ehrensache` aus Newslettern und Posts beim Aufruf mit dem Link zur
+  neuen Seite, und die Tests in `tests/toc.spec.ts` bleiben gültig, ohne dass
+  ein Test wegfällt.
 
 ## Navigation und Links
 
@@ -141,7 +157,8 @@ Produktions-Dataset legt Ferdinand an oder gibt dafür ausdrücklich frei.
   danach auf /unterstuetzen.
 - In Sanity-Inhalten (Posts, Texte) nach Links auf `/alumni#ehrensache` und
   `/unterstuetzende` suchen und Ferdinand eine Liste geben. Die Umleitung fängt
-  /unterstuetzende auf, `#ehrensache` auf /alumni nicht.
+  /unterstuetzende auf; `#ehrensache` auf /alumni landet beim Aufruf dort (siehe
+  oben).
 
 ## Prüfen
 
