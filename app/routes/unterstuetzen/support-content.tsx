@@ -1,6 +1,6 @@
 import { Handshake } from '@phosphor-icons/react'
-import { type TocSection } from '#app/components/toc.tsx'
 import { TestimonialCard } from '#app/components/testimonial-card.tsx'
+import { type TocSection } from '#app/components/toc.tsx'
 import { type SupportQueryResult } from '#app/sanity/types.ts'
 import { donationAccount, formatIban } from './bank.ts'
 
