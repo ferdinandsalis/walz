@@ -6,6 +6,21 @@ import { type HomeQueryResult } from '#app/sanity/types.ts'
 /** One graduate's testimonial: quote, photo, class and what they became. */
 export type Testimonial = HomeQueryResult['testimonials'][number]
 
+/** The graduate's portrait, square, for a 200px round frame. */
+export function testimonialPortrait(photo: Testimonial['photo']) {
+  return urlFor(photo?.asset ?? {})
+    .quality(70)
+    .format('webp')
+    .width(200)
+    .height(200)
+    .url()
+}
+
+/** The year the graduate's class took the Matura, or null when unknown. */
+export function maturaYear(year: Testimonial['year']) {
+  return year?.graduatedAt ? new Date(year.graduatedAt).getFullYear() : null
+}
+
 export function TestimonialCard(entry: Testimonial) {
   return (
     <blockquote className="bg-card relative grid min-h-72 max-w-3xl grid-cols-1 items-start overflow-hidden rounded-lg shadow-md md:grid-cols-12">
@@ -25,12 +40,7 @@ export function TestimonialCard(entry: Testimonial) {
           aria-hidden="true"
         >
           <img
-            src={urlFor(entry.photo?.asset ?? {})
-              .quality(70)
-              .format('webp')
-              .width(200)
-              .height(200)
-              .url()}
+            src={testimonialPortrait(entry.photo)}
             alt={entry.photo?.alt || ''}
             className="rounded-full shadow-md"
           />
@@ -49,11 +59,7 @@ export function TestimonialCard(entry: Testimonial) {
           </p>
           <p className="mb-2 leading-none">
             <span className="text-body-2xs text-muted-foreground tracking-widest uppercase">
-              Maturajahr{' '}
-              <span>
-                {entry.year?.graduatedAt &&
-                  new Date(entry.year.graduatedAt).getFullYear()}
-              </span>
+              Maturajahr <span>{maturaYear(entry.year)}</span>
             </span>
           </p>
           <p>{entry.achievement}</p>

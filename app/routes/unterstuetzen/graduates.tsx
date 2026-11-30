@@ -1,24 +1,14 @@
 import { useState } from 'react'
-import { type Testimonial } from '#app/components/testimonial-card.tsx'
-import { urlFor } from '#app/sanity/instance.ts'
+import {
+  maturaYear,
+  type Testimonial,
+  testimonialPortrait,
+} from '#app/components/testimonial-card.tsx'
 import { alphabetMap } from '#app/sanity/models/year.ts'
 import { cn } from '#app/utils/misc.tsx'
 
 /** How many graduates the page shows, in the Studio's order. */
 const GRADUATES_SHOWN = 3
-
-function portrait(photo: NonNullable<Testimonial['photo']>) {
-  return urlFor(photo.asset ?? {})
-    .quality(70)
-    .format('webp')
-    .width(200)
-    .height(200)
-    .url()
-}
-
-function maturaYear(year: Testimonial['year']) {
-  return year?.graduatedAt ? new Date(year.graduatedAt).getFullYear() : null
-}
 
 /**
  * What became of Walz students: a row of portraits, each with what they
@@ -45,7 +35,7 @@ export function Graduates({ testimonials }: { testimonials: Testimonial[] }) {
               >
                 {graduate.photo?.asset ? (
                   <img
-                    src={portrait(graduate.photo)}
+                    src={testimonialPortrait(graduate.photo)}
                     alt=""
                     className={cn(
                       'size-16 rounded-full ring-offset-2 transition sm:size-24',
@@ -74,8 +64,11 @@ export function Graduates({ testimonials }: { testimonials: Testimonial[] }) {
       </ul>
       <div aria-live="polite">
         {chosen ? (
-          <blockquote className="border-secondary max-w-3xl border-l-4 pl-6 text-base md:pl-10 md:text-xl">
-            „{chosen.quote?.trim()}“
+          <blockquote className="border-secondary max-w-3xl space-y-3 border-l-4 pl-6 md:pl-10">
+            <p className="text-base md:text-xl">„{chosen.quote?.trim()}“</p>
+            <footer className="text-body-sm text-muted-foreground">
+              {chosen.name}
+            </footer>
           </blockquote>
         ) : null}
       </div>

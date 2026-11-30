@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { type Testimonial } from '#app/components/testimonial-card.tsx'
 import { Graduates } from './graduates.tsx'
@@ -48,6 +48,13 @@ describe('graduates', () => {
     )
     expect(buttonOf('Ben').getAttribute('aria-pressed')).toBe('true')
     expect(buttonOf('Anna').getAttribute('aria-pressed')).toBe('false')
+  })
+
+  it('names whose quote it is', () => {
+    render(<Graduates testimonials={graduates} />)
+    fireEvent.click(buttonOf('Ben'))
+    const quote = screen.getByRole('blockquote')
+    expect(within(quote).getByText('Ben')).toBeTruthy()
   })
 
   it('names what they became, their class and Matura year', () => {
