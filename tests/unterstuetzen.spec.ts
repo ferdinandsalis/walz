@@ -23,13 +23,24 @@ test('thanks the funders', async ({ page }) => {
   }
 })
 
-test('puts the IBAN first on a phone', async ({ page }) => {
+test('keeps the IBAN readable on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const iban = page.getByText('AT47 1200 0094 3508 9999')
   await expect(iban).toBeVisible()
   // A phone can't scan its own screen, so the code steps aside there
   await expect(page.getByRole('img', { name: /GiroCode/ })).toBeHidden()
   expect(await boxesPastTheRightEdge(page)).toEqual([])
+})
+
+test('copies the IBAN', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  // The button only works once React has hydrated the page
+  await page.waitForFunction(() => '__reactRouterDataRouter' in window)
+  await page.getByRole('button', { name: 'IBAN kopieren' }).click()
+  await expect(page.getByRole('button', { name: 'Kopiert' })).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    'AT471200009435089999',
+  )
 })
 
 test('the old supporters address moves here for good', async ({ page }) => {
