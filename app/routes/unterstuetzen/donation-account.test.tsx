@@ -16,7 +16,10 @@ function stubClipboard(writeText: (text: string) => Promise<void>) {
 }
 
 /** Lets the clipboard's promise settle inside React's act. */
-const settle = () => act(async () => {})
+const settle = () =>
+  act(async () => {
+    await Promise.resolve()
+  })
 
 afterEach(() => {
   vi.useRealTimers()
@@ -38,7 +41,9 @@ describe('IBAN copy button', () => {
     fireEvent.click(screen.getByRole('button', { name: 'IBAN kopieren' }))
     await settle()
     expect(screen.getByRole('button', { name: 'Kopiert' })).toBeTruthy()
-    act(() => vi.advanceTimersByTime(2000))
+    act(() => {
+      vi.advanceTimersByTime(2000)
+    })
     expect(screen.getByRole('button', { name: 'IBAN kopieren' })).toBeTruthy()
   })
 
@@ -48,12 +53,18 @@ describe('IBAN copy button', () => {
     render(<CopyIbanButton />)
     fireEvent.click(screen.getByRole('button'))
     await settle()
-    act(() => vi.advanceTimersByTime(1500))
+    act(() => {
+      vi.advanceTimersByTime(1500)
+    })
     fireEvent.click(screen.getByRole('button'))
     await settle()
-    act(() => vi.advanceTimersByTime(1500))
+    act(() => {
+      vi.advanceTimersByTime(1500)
+    })
     expect(screen.getByRole('button', { name: 'Kopiert' })).toBeTruthy()
-    act(() => vi.advanceTimersByTime(500))
+    act(() => {
+      vi.advanceTimersByTime(500)
+    })
     expect(screen.getByRole('button', { name: 'IBAN kopieren' })).toBeTruthy()
   })
 

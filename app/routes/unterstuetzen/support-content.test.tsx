@@ -5,7 +5,7 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import {
-  scholarshipsSentence,
+  scholarshipsLead,
   SupportContent,
   supportSections,
 } from './support-content.tsx'
@@ -78,12 +78,12 @@ describe('donation page with its Sanity document', () => {
     renderContent({ support, testimonials: [] })
     expect(
       screen.getByText(
-        'Im Schuljahr 24/25 konnten durch diese Unterstützung 4 Teilstipendien vergeben werden. Der Bedarf ist höher.',
+        '4 Jugendliche bekamen im Schuljahr 24/25 ein Teilstipendium. Der Bedarf ist höher.',
       ),
     ).toBeTruthy()
   })
 
-  it('shows the first three testimonials', () => {
+  it('shows three graduates and one quote', () => {
     const testimonials = ['Anna', 'Ben', 'Cleo', 'Dora'].map(name => ({
       _id: name,
       _type: 'testimonial' as const,
@@ -101,12 +101,30 @@ describe('donation page with its Sanity document', () => {
     }))
     renderContent({ support, testimonials })
     expect(
-      screen.getAllByRole('blockquote').map(quote => quote.textContent),
-    ).toEqual([
-      expect.stringContaining('Anna'),
-      expect.stringContaining('Ben'),
-      expect.stringContaining('Cleo'),
-    ])
+      screen
+        .getAllByRole('button')
+        .filter(button => button.hasAttribute('aria-pressed')),
+    ).toHaveLength(3)
+    const quotes = screen.getAllByRole('blockquote')
+    expect(quotes).toHaveLength(1)
+    expect(quotes[0]?.textContent).toContain('Anna')
+  })
+
+  it('asks for a donation', () => {
+    renderContent({ support, testimonials: [] })
+    expect(
+      screen.getByText(
+        'Unterstütze „Ehrensache Walz“ mit einer einmaligen oder regelmäßigen Spende.',
+      ),
+    ).toBeTruthy()
+  })
+
+  it('thanks the funders under a heading', () => {
+    renderContent({ support, testimonials: [] })
+    expect(screen.getByRole('heading', { name: 'Wir danken' })).toBeTruthy()
+    for (const name of ['BMBF Logo', 'Stadt Wien Logo', 'OeAD Logo']) {
+      expect(screen.getByRole('img', { name })).toBeTruthy()
+    }
   })
 
   it('lists the story among the sections', () => {
@@ -116,21 +134,27 @@ describe('donation page with its Sanity document', () => {
   })
 })
 
-describe('scholarships sentence', () => {
-  it('counts the partial scholarships of a school year', () => {
-    expect(scholarshipsSentence({ count: 4, schoolYear: '24/25' })).toBe(
-      'Im Schuljahr 24/25 konnten durch diese Unterstützung 4 Teilstipendien vergeben werden.',
+describe('scholarships lead', () => {
+  it('counts the young people with a partial scholarship in a school year', () => {
+    expect(scholarshipsLead({ count: 4, schoolYear: '24/25' })).toBe(
+      '4 Jugendliche bekamen im Schuljahr 24/25 ein Teilstipendium.',
     )
   })
 
   it('uses the singular for one', () => {
-    expect(scholarshipsSentence({ count: 1, schoolYear: '25/26' })).toBe(
-      'Im Schuljahr 25/26 konnte durch diese Unterstützung ein Teilstipendium vergeben werden.',
+    expect(scholarshipsLead({ count: 1, schoolYear: '25/26' })).toBe(
+      'Ein:e Jugendliche:r bekam im Schuljahr 25/26 ein Teilstipendium.',
+    )
+  })
+
+  it('leaves out the school year when there is none', () => {
+    expect(scholarshipsLead({ count: 4 })).toBe(
+      '4 Jugendliche bekamen ein Teilstipendium.',
     )
   })
 
   it('says nothing without a count', () => {
-    expect(scholarshipsSentence({ schoolYear: '25/26' })).toBeNull()
-    expect(scholarshipsSentence(undefined)).toBeNull()
+    expect(scholarshipsLead({ schoolYear: '25/26' })).toBeNull()
+    expect(scholarshipsLead(undefined)).toBeNull()
   })
 })

@@ -74,8 +74,8 @@ export function DonationNotes() {
     <div className="flex max-w-3xl items-start gap-8 border-t pt-5">
       <p className="text-body-sm text-muted-foreground max-w-prose flex-1">
         Regelmäßig geht es am einfachsten mit einem Dauerauftrag. Die Walz ist
-        spendenbegünstigt: Damit deine Spende absetzbar ist, schick uns Name
-        und Geburtsdatum an{' '}
+        spendenbegünstigt: Damit deine Spende absetzbar ist, schick uns Name und
+        Geburtsdatum an{' '}
         <a
           href="mailto:office@walz.at"
           className="text-foreground underline underline-offset-2"
