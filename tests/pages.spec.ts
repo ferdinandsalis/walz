@@ -14,7 +14,10 @@ test('has alumni page', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'Ehemalige Jahrgänge' }),
   ).toBeVisible()
-  await expect(page.getByText('AT47 1200 0094 3508 9999')).toBeVisible()
+  // The bank details live on the donation page; Alumni sends readers there
+  await expect(
+    page.locator('#ehrensache').getByRole('link', { name: /Spendenseite/ }),
+  ).toHaveAttribute('href', '/unterstuetzen')
 })
 
 test('has about page', async ({ page }) => {

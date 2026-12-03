@@ -15,6 +15,7 @@ const navigation = {
     { name: 'Curriculum', to: '/curriculum' },
     { name: 'Aufnahme', to: '/aufnahme' },
     { name: 'Alumni', to: '/alumni' },
+    { name: 'Unterstützen', to: '/unterstuetzen' },
   ],
   secondary: [
     { name: 'Impressum', to: '/impressum' },
@@ -110,13 +111,6 @@ export function FooterNavigation() {
               className="font-condensed text-muted-foreground hover:text-foreground md:text-body-md underline underline-offset-2"
             >
               Häufige Fragen
-            </Link>
-            <Link
-              to="/unterstuetzende"
-              prefetch="intent"
-              className="font-condensed text-muted-foreground hover:text-foreground md:text-body-md underline underline-offset-2"
-            >
-              Unterstützende
             </Link>
             <Link
               to="/impressum"

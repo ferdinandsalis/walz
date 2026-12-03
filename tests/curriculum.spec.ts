@@ -41,14 +41,20 @@ test('says the first year has no exams', async ({ page }) => {
 
 test('opens the photos of a project', async ({ page }) => {
   await page.waitForFunction(() => '__reactRouterDataRouter' in window)
-  // Handwerk comes after Forst's three photos, so the viewer opens at the 4th
+  // Handwerk comes right after Forst's photos, so the viewer opens on the one
+  // after them. Agnes adds photos, so the count comes from Forst's tile.
+  const forst = page.locator('#jahr-1').getByRole('button', { name: /Forst/ })
+  const more = Number(/\+(\d+) Foto/.exec(await forst.innerText())?.[1] ?? 0)
+  const firstHandwerkPhoto = more + 2
   await page
     .locator('#jahr-1')
     .getByRole('button', { name: /Handwerk/ })
     .click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
-  await expect(dialog.getByText(/^4 \/ \d+$/)).toBeVisible()
+  await expect(
+    dialog.getByText(new RegExp(`^${firstHandwerkPhoto} / \\d+$`)),
+  ).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
 })

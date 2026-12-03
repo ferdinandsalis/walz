@@ -10,6 +10,7 @@ const publicPaths = [
   '/aktuelles/beitraege',
   '/jahrgaenge',
   '/alumni',
+  '/unterstuetzen',
   '/ueber-uns',
   '/ueber-uns/philosophie/bildung',
 ]
